@@ -1,0 +1,49 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 min-h-screen;
+  }
+
+  /* Accessible focus ring for keyboard / switch navigation */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+/* Voice-first accessibility mode: larger typography & extra generous targets */
+html.voice-first {
+  font-size: 118%;
+}
+
+html.voice-first button,
+html.voice-first a[role='button'],
+html.voice-first input,
+html.voice-first select {
+  min-height: 48px;
+}
+
+/* Clean scrollbars */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* Ensure Leaflet map stays below modals & sticky nav */
+.leaflet-container {
+  z-index: 10;
+  font-family: inherit;
+}
